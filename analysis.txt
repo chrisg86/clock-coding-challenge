@@ -1,0 +1,21 @@
+This project used create vite app to bootstrap using the react-ts template
+
+Usage:
+Use `pnpm run dev` or `npm run dev` to run
+
+Analysis:
+For mapping time values like hours, minutes and seconds to degrees, I used the a normalization with linear interpolation algorithm (https://en.wikipedia.org/wiki/Linear_interpolation) to interpolate values from one range into another and a final clamping to protect against too large resulting values.
+
+The formula I used (see utils.ts, map function) works in 3 steps:
+1) Normalization for getting the factor to work with
+2) Scaling to defined target range 
+3) Shifting to target start value
+4) Additional clamping of result value in case we're outside of target range
+
+Seconds: [0,60] -> [0,360]
+Minutes: [0,60] -> [0,360]
+Hours: [0,24] -> [0,360]
+
+For hours I additionally added the modulo operator (values go from 0-24), as 0-12 are basically identally regarding rotation, I just used hourValue % 12 to wrap around.
+
+
